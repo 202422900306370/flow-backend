@@ -13,10 +13,11 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * @author mingsuiyongheng
+ * Okhttp SSE 客户端
  */
 @Slf4j
 public class WorkflowClient {
-
+    //接口地址
     String chatUrl;
 
     private String appId;
@@ -26,16 +27,17 @@ public class WorkflowClient {
     private String appSecret;
 
     private Request request;
-
+    //请求体
     private RequestBody requestBody;
-
+    //SSE的事件源对象
     private EventSource eventSource;
 
+    //创建连接池，最大连接数为1000，连接保持时间为10分钟
     private static final OkHttpClient okHttpClient = new OkHttpClient.Builder()
-            .connectTimeout(180, TimeUnit.SECONDS)
-            .readTimeout(180, TimeUnit.SECONDS)
-            .writeTimeout(180, TimeUnit.SECONDS)
-            .callTimeout(420, TimeUnit.SECONDS)
+            .connectTimeout(180, TimeUnit.SECONDS) //连接超时时间
+            .readTimeout(180, TimeUnit.SECONDS) //读取超时时间
+            .writeTimeout(180, TimeUnit.SECONDS) //写入超时时间
+            .callTimeout(420, TimeUnit.SECONDS) //调用超时时间
             .connectionPool(new ConnectionPool(1000, 10, TimeUnit.MINUTES))
             .build();
 
@@ -54,7 +56,7 @@ public class WorkflowClient {
      */
     public void createWebSocketConnect(EventSourceListener sseListener) {
         // Platform chain large model interface wsURL
-        String wsURL = chatUrl;
+        String wsURL = chatUrl; //chatUrl地址
         this.request = new Request.Builder()
                 .header("X-Consumer-Username", appId)
                 .header("Authorization", genAuthorization())
